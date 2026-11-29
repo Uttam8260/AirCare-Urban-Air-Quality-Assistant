@@ -139,7 +139,7 @@ export function AuthPanel({ page, onNavigate, onComplete }: {
       <span className="card-overline">{page === 'Create account' ? 'CREATE YOUR ACCOUNT' : page === 'Forgot password' ? 'PASSWORD RESET' : 'WELCOME BACK'}</span>
       <h2>{title}</h2>
       <p className="auth-subtitle">{page === 'Create account' ? 'Save your city and make your air experience your own.' : page === 'Forgot password' ? 'We’ll send a secure reset link if the account exists.' : 'Sign in to pick up where you left off.'}</p>
-      {!auth.configured && <div className="notice-banner warning"><CircleHelp size={16} /><span>Supabase is not configured. Guest air-quality features still work; add the public Supabase URL and key to enable accounts.</span></div>}
+      {!auth.configured && <div className="notice-banner warning"><CircleHelp size={16} /><span>Supabase is not configured — accounts are disabled. Guest air-quality features still work without an account. To enable login and sign-up, add <code>VITE_SUPABASE_URL</code> and <code>VITE_SUPABASE_ANON_KEY</code> to your <code>.env.local</code> file locally, or in Vercel → Project Settings → Environment Variables for your deployment. Get these values from your Supabase project → Settings → API.</span></div>}
       <form className="account-form" onSubmit={submit} noValidate>
         {page === 'Create account' && <><label htmlFor="signup-name">Full name</label><input id="signup-name" value={fullName} onChange={(event) => setFullName(event.target.value)} autoComplete="name" maxLength={120} required placeholder="Your name" /></>}
         <label htmlFor="auth-email">Email address</label>
